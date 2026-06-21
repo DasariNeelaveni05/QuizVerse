@@ -1,0 +1,403 @@
+/* ─────────────────────────────────────────────────────
+   QuizVerse — Premium Split-Screen Authentication Styling
+   ───────────────────────────────────────────────────── */
+
+.auth-split-container {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr;
+  min-height: 100vh;
+  background: var(--bg-base);
+  width: 100%;
+}
+
+/* ── Left Side: Brand Promo & Features ── */
+.auth-promo-side {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.04) 0%, rgba(59, 130, 246, 0.06) 100%), #FFFFFF;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 60px;
+}
+
+.auth-promo-content {
+  max-width: 480px;
+  width: 100%;
+}
+
+.promo-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.promo-logo-icon {
+  font-size: 2rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.promo-logo-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.promo-heading {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.promo-subheading {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.promo-features {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.promo-feature {
+  display: flex;
+  gap: 16px;
+}
+
+.pf-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #EEF2F6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.pf-text h4 {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.pf-text p {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Right Side: Forms Panel ── */
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  background: radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.03) 0%, transparent 60%);
+}
+
+.auth-form-card {
+  max-width: 420px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.04);
+}
+
+.mobile-auth-brand {
+  display: none;
+}
+
+.auth-welcome {
+  margin-bottom: 24px;
+}
+
+.auth-welcome h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.auth-welcome p {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.auth-tabs {
+  display: flex;
+  background: #F1F5F9;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+
+.auth-tab {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 10px;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all var(--transition-fast);
+}
+
+.auth-tab.active {
+  background: #FFFFFF;
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.form-group input {
+  padding: 12px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: var(--font-size-sm);
+  outline: none;
+  background: #F8FAFC;
+  transition: all var(--transition-fast);
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.input-pw-wrap {
+  position: relative;
+}
+
+.input-pw-wrap input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+/* ── Form Meta (Remember Me, Terms) ── */
+.auth-form-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.remember-me-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-me-label input {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  accent-color: var(--primary);
+}
+
+.remember-me-label span {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.forgot-password-link {
+  font-size: var(--font-size-sm);
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forgot-password-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Social Login ── */
+.social-login-section {
+  margin-top: 32px;
+}
+
+.social-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  margin-bottom: 20px;
+}
+
+.social-divider::before, .social-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--border);
+}
+
+.social-divider:not(:empty)::before {
+  margin-right: .5em;
+}
+
+.social-divider:not(:empty)::after {
+  margin-left: .5em;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.social-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  border-radius: 10px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.social-btn:hover {
+  background: #F8FAFC;
+  border-color: var(--border-hover);
+}
+
+.social-logo-img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.social-logo-svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Password Strength Bar ── */
+.pw-strength {
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.pw-strength.weak { background: var(--danger); width: 33%; }
+.pw-strength.medium { background: var(--warning); width: 66%; }
+.pw-strength.strong { background: var(--success); width: 100%; }
+
+/* ── Dark Mode Overrides ── */
+[data-theme="dark"] .auth-promo-side {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.01) 0%, rgba(59, 130, 246, 0.03) 100%), #1E1B2E;
+}
+
+[data-theme="dark"] .auth-form-card {
+  background: #110E1E;
+}
+
+[data-theme="dark"] .auth-tabs {
+  background: #1E1B2E;
+}
+
+[data-theme="dark"] .auth-tab.active {
+  background: #110E1E;
+}
+
+[data-theme="dark"] .form-group input {
+  background: #1E1B2E;
+}
+
+[data-theme="dark"] .form-group input:focus {
+  background: #1E1B2E;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+[data-theme="dark"] .social-btn {
+  background: #1E1B2E;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .pf-icon {
+  background: #1E1B2E;
+}
+
+/* ── Responsive Rules ── */
+@media (max-width: 992px) {
+  .auth-split-container {
+    grid-template-columns: 1fr;
+  }
+  .auth-promo-side {
+    display: none;
+  }
+  .auth-form-side {
+    padding: 40px 20px;
+  }
+  .mobile-auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .mobile-auth-brand .brand-icon {
+    font-size: 1.8rem;
+  }
+  .mobile-auth-brand .brand-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+}

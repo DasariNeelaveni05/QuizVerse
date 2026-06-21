@@ -1,0 +1,219 @@
+/* ============================================
+   QUIZVERSE - GLOBAL LAYOUT FIX
+   Fixes navbar overlap + adds consistent footer
+   ============================================ */
+ 
+:root {
+  --primary: #6C63FF;
+  --primary-dark: #4F46E5;
+  --accent: #00BFA5;
+  --bg-light: #F0F4FF;
+  --text-dark: #1E1B2E;
+  --text-muted: #6B7280;
+  --card-bg: #FFFFFF;
+  --border-color: #E5E7EB;
+  --navbar-height: 70px;
+  --footer-height: auto;
+}
+ 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+ 
+/* ---------- NAVBAR (fixed) ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--navbar-height);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  z-index: 1000;
+}
+ 
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+ 
+.navbar .nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+ 
+.navbar .nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+ 
+.navbar .nav-links a.active,
+.navbar .nav-links a:hover {
+  color: var(--primary);
+}
+ 
+/* ---------- MAIN CONTENT WRAPPER ---------- */
+/* CRITICAL FIX: pushes all page content below fixed navbar globally */
+.app-main {
+  flex: 1;
+  width: 100%;
+  padding-top: calc(var(--nav-height, 70px) + 20px);
+  padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure views fill available space */
+.view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+ 
+/* ---------- FOOTER (on every page) ---------- */
+.site-footer {
+  background: #1E1B2E;
+  color: #E5E7EB;
+  padding: 40px 32px 20px;
+  margin-top: auto;
+}
+ 
+.footer-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+ 
+.footer-content h3 {
+  color: #fff;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+ 
+.footer-content p, .footer-content a {
+  color: #9CA3AF;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+ 
+.footer-content a:hover {
+  color: var(--primary);
+}
+ 
+.footer-bottom {
+  max-width: 1280px;
+  margin: 24px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid #374151;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #9CA3AF;
+}
+ 
+/* ---------- CARD COMPONENT (reusable) ---------- */
+.card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+ 
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+ 
+/* ---------- EMPTY STATE (Leaderboard etc.) ---------- */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+ 
+.empty-state .emoji {
+  font-size: 4rem;
+  margin-bottom: 16px;
+}
+ 
+.empty-state .btn-primary {
+  margin-top: 20px;
+}
+ 
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: opacity 0.2s;
+}
+ 
+.btn-primary:hover { opacity: 0.9; }
+ 
+/* ---------- MOBILE RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .navbar .nav-links {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    display: none;
+  }
+ 
+  .navbar .nav-links.open {
+    display: flex;
+  }
+ 
+  .navbar .hamburger {
+    display: block;
+    font-size: 1.5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+ 
+  .page-wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+ 
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+}
+ 
+@media (min-width: 769px) {
+  .navbar .hamburger { display: none; }
+}

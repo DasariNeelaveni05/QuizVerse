@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizVerse — Adaptive Quiz & Exam Preparation Platform</title>
+  <meta name="description"
+    content="QuizVerse is your complete adaptive quiz and exam preparation platform — from school to career. Master every stage with timed quizzes, leaderboards, and progress tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/quiz.css" />
+  <link rel="stylesheet" href="css/results.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+  <link rel="stylesheet" href="css/leaderboard.css" />
+  <link rel="stylesheet" href="css/onboarding.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/layout-fix.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+
+<body>
+
+  <!-- ── LOADING SCREEN ── -->
+  <div id="app-loader" class="app-loader">
+    <div class="loader-brand">
+      <div class="loader-icon">⚡</div>
+      <div class="loader-name">QuizVerse</div>
+      <div class="loader-bar">
+        <div class="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST CONTAINER ── -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ── NAVIGATION ── -->
+  <nav id="main-nav" class="main-nav hidden">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand" id="nav-brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">QuizVerse</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#" class="nav-link" data-view="dashboard" id="nav-dashboard">Dashboard</a>
+        <a href="#" class="nav-link" data-view="quiz-browser" id="nav-quizzes">Quizzes</a>
+        <a href="#" class="nav-link" data-view="leaderboard" id="nav-leaderboard">Leaderboard</a>
+        <a href="#" class="nav-link" data-view="profile" id="nav-profile">Profile</a>
+      </div>
+      <div class="nav-actions">
+        <button class="notif-btn" id="theme-toggle-btn" title="Toggle Dark Mode">
+          🌓
+        </button>
+        <button class="notif-btn" id="notif-btn" title="Notifications">
+          🔔
+          <span class="notif-badge hidden" id="notif-badge">0</span>
+        </button>
+        <div class="nav-avatar" id="nav-avatar">?</div>
+        <button class="btn btn-ghost btn-sm" id="logout-btn">Logout</button>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger">☰</button>
+    </div>
+  </nav>
+
+  <!-- ── MAIN APP ── -->
+  <main id="app" class="app-main">
+
+    <!-- LANDING VIEW -->
+    <div id="view-landing" class="view active">
+
+      <!-- ── LANDING NAV ── -->
+      <nav class="landing-nav" id="landing-nav">
+        <div class="landing-nav-inner">
+          <a href="#" class="landing-nav-brand" id="nav-brand-landing">
+            <div class="landing-nav-brand-icon">⚡</div>
+            <span class="landing-nav-brand-name">QuizVerse</span>
+          </a>
+          <div class="landing-nav-links">
+            <a href="#lp-features" class="landing-nav-link">Features</a>
+            <a href="#lp-journey" class="landing-nav-link">Journey</a>
+            <a href="#lp-how" class="landing-nav-link">How it works</a>
+          </div>
+          <div class="landing-nav-actions">
+            <button class="ln-btn-ghost" id="hero-login-btn">Sign in</button>
+            <button class="ln-btn-primary" id="hero-register-btn">Get started free</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- ── HERO ── -->
+      <section class="lp-hero" id="lp-hero">
+        <div class="lp-hero-inner">
+
+          <!-- Left: Copy -->
+          <div class="lp-hero-left">
+            <div class="lp-hero-badge">
+              <span class="lp-hero-badge-dot"></span>
+              Trusted by 10,000+ students
+            </div>
+            <h1 class="lp-hero-title">
+              Master Every Exam,<br />
+              <span class="lp-gradient-text">at Every Stage</span>
+            </h1>
+            <p class="lp-hero-subtitle">
+              From Class 1 to Career Prep — adaptive quizzes, live leaderboards, server-secured scoring, and deep
+              progress analytics in one beautiful platform.
+            </p>
+            <div class="lp-hero-cta">
+              <button class="lp-btn-hero-primary" id="hero-cta-register">
+                Start for free
+                <span class="lp-btn-arrow">→</span>
+              </button>
+              <button class="lp-btn-hero-secondary" id="hero-cta-login">
+                Sign in
+              </button>
+            </div>
+            <div class="lp-hero-stats">
+              <div class="lp-hero-stat">
+                <span class="lp-hero-stat-num" data-target="50000">50K+</span>
+                <span class="lp-hero-stat-label">Questions</span>
+              </div>
+              <div class="lp-hero-stat-divider"></div>
+              <div class="lp-hero-stat">
+                <span class="lp-hero-stat-num" data-target="1200">1,200+</span>
+                <span class="lp-hero-stat-label">Quizzes</span>
+              </div>
+              <div class="lp-hero-stat-divider"></div>
+              <div class="lp-hero-stat">
+                <span class="lp-hero-stat-num">8</span>
+                <span class="lp-hero-stat-label">Life Stages</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Mockup -->
+          <div class="lp-hero-right">
+            <div class="lp-mockup-wrap">
+
+              <!-- Floating badges -->
+              <div class="lp-mockup-badge lp-badge-1">
+                <span class="lp-mockup-badge-icon">🔥</span>
+                14-day streak!
+              </div>
+              <div class="lp-mockup-badge lp-badge-2">
+                <span class="lp-mockup-badge-icon">🏆</span>
+
+              </div>
+
+              <!-- Dashboard mockup window -->
+              <div class="lp-mockup">
+                <div class="lp-mockup-header">
+                  <div class="lp-mockup-dots">
+                    <span class="lp-mockup-dot lp-dot-red"></span>
+                    <span class="lp-mockup-dot lp-dot-yellow"></span>
+                    <span class="lp-mockup-dot lp-dot-green"></span>
+                  </div>
+                  <div class="lp-mockup-url">quizverse.com/dashboard</div>
+                </div>
+                <div class="lp-mockup-body">
+                  <aside class="lp-mockup-sidebar">
+                    <div class="lp-sidebar-item active">⚡ Dashboard</div>
+                    <div class="lp-sidebar-item">📚 Quizzes</div>
+                    <div class="lp-sidebar-item">🏆 Leaderboard</div>
+                    <div class="lp-sidebar-item">👤 Profile</div>
+                  </aside>
+                  <div class="lp-mockup-content">
+                    <div class="lp-mockup-stats-row">
+                      <div class="lp-mockup-stat">
+                        <span class="lp-mstat-icon">🔥</span>
+                        <div class="lp-mstat-info">
+                          <span class="lp-mstat-val">14 Days</span>
+                          <span class="lp-mstat-lbl">Streak</span>
+                        </div>
+                      </div>
+                      <div class="lp-mockup-stat">
+                        <span class="lp-mstat-icon">🏆</span>
+                        <div class="lp-mstat-info">
+                          <span class="lp-mstat-val">Rank #1</span>
+                          <span class="lp-mstat-lbl">Mathematics</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="lp-mockup-quiz-card">
+                      <div class="lp-mqc-header">
+                        <span class="lp-mqc-subject">⚡ Physics Quiz</span>
+                        <span class="lp-mqc-timer">⏱ 02:45</span>
+                      </div>
+                      <div class="lp-mqc-question">What is the unit of electric current?</div>
+                      <div class="lp-mqc-options">
+                        <div class="lp-mqc-option correct">
+                          <span class="lp-mqc-opt-circle">A</span>
+                          Ampere ✓
+                        </div>
+                        <div class="lp-mqc-option">
+                          <span class="lp-mqc-opt-circle">B</span>
+                          Volt
+                        </div>
+                        <div class="lp-mqc-option">
+                          <span class="lp-mqc-opt-circle">C</span>
+                          Ohm
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── SOCIAL PROOF BAR ── -->
+      <div class="lp-social-proof">
+        <div class="lp-social-proof-inner">
+          <span class="lp-sp-label">Trusted by students across</span>
+          <div class="lp-sp-stat">
+            <span class="lp-sp-stat-icon">📚</span>
+            <div class="lp-sp-stat-text">
+              <span class="lp-sp-stat-num">50,000+</span>
+              <span class="lp-sp-stat-lbl">Questions</span>
+            </div>
+          </div>
+          <div class="lp-sp-divider"></div>
+          <div class="lp-sp-stat">
+            <span class="lp-sp-stat-icon">🎯</span>
+            <div class="lp-sp-stat-text">
+              <span class="lp-sp-stat-num">1,200+</span>
+              <span class="lp-sp-stat-lbl">Curated Quizzes</span>
+            </div>
+          </div>
+          <div class="lp-sp-divider"></div>
+          <div class="lp-sp-stat">
+            <span class="lp-sp-stat-icon">🏆</span>
+            <div class="lp-sp-stat-text">
+              <span class="lp-sp-stat-num">10,000+</span>
+              <span class="lp-sp-stat-lbl">Active Students</span>
+            </div>
+          </div>
+          <div class="lp-sp-divider"></div>
+          <div class="lp-sp-stat">
+            <span class="lp-sp-stat-icon">⭐</span>
+            <div class="lp-sp-stat-text">
+              <span class="lp-sp-stat-num">4.9 / 5</span>
+              <span class="lp-sp-stat-lbl">Student Rating</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FEATURES ── -->
+      <section class="lp-section lp-features" id="lp-features">
+        <div class="lp-container">
+          <div class="lp-features-header lp-text-center lp-reveal">
+            <div class="lp-section-tag">✦ Features</div>
+            <h2 class="lp-section-title">Everything you need to <span class="lp-gradient-text">succeed</span></h2>
+            <p class="lp-section-desc">Built for students, by educators. Every feature crafted to maximize your learning
+              outcomes.</p>
+          </div>
+          <div class="lp-features-grid">
+            <div class="lp-feature-card lp-reveal lp-reveal-delay-1">
+              <div class="lp-feature-icon-wrap">⏱️</div>
+              <h3 class="lp-feature-title">Server-Secured Timers</h3>
+              <p class="lp-feature-desc">Quiz timers enforced server-side — no cheating, fair for everyone. Auto-submits
+                when time runs out.</p>
+            </div>
+            <div class="lp-feature-card lp-reveal lp-reveal-delay-2">
+              <div class="lp-feature-icon-wrap">🛡️</div>
+              <h3 class="lp-feature-title">Zero Answer Leakage</h3>
+              <p class="lp-feature-desc">Correct answers never reach the browser during a quiz. All scoring happens
+                securely on our servers.</p>
+            </div>
+            <div class="lp-feature-card lp-reveal lp-reveal-delay-3">
+              <div class="lp-feature-icon-wrap">📊</div>
+              <h3 class="lp-feature-title">Deep Analytics</h3>
+              <p class="lp-feature-desc">Track progress per subject, identify weak topics, and see exactly where you
+                stand against peers.</p>
+            </div>
+            <div class="lp-feature-card lp-reveal lp-reveal-delay-4">
+              <div class="lp-feature-icon-wrap">🎯</div>
+              <h3 class="lp-feature-title">Adaptive Learning Path</h3>
+              <p class="lp-feature-desc">The platform guides you from Class 1 through Interview Prep — one curated
+                milestone at a time.</p>
+            </div>
+            <div class="lp-feature-card lp-reveal lp-reveal-delay-5">
+              <div class="lp-feature-icon-wrap">🏆</div>
+              <h3 class="lp-feature-title">Live Leaderboards</h3>
+              <p class="lp-feature-desc">Compete with peers on every quiz. See your real-time rank and crush your
+                personal best.</p>
+            </div>
+            <div class="lp-feature-card lp-reveal lp-reveal-delay-6">
+              <div class="lp-feature-icon-wrap">🎖️</div>
+              <h3 class="lp-feature-title">Achievements &amp; Badges</h3>
+              <p class="lp-feature-desc">Earn badges for streaks, perfect scores, and completed stages. Stay motivated
+                every single day.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── JOURNEY / STAGES ── -->
+      <section class="lp-section lp-journey" id="lp-journey">
+        <div class="lp-container">
+          <div class="lp-journey-header lp-reveal">
+            <div class="lp-section-tag">🗺 Academic Journey</div>
+            <h2 class="lp-section-title">Your entire path,<br /><span class="lp-gradient-text">from school to
+                career</span></h2>
+            <p class="lp-section-desc">One platform that grows with you — from your very first quiz to your dream job
+              interview.</p>
+          </div>
+          <div class="lp-journey-track lp-reveal lp-reveal-delay-2">
+            <!-- Connecting line -->
+            <div class="lp-journey-line"></div>
+
+            <div class="lp-journey-step">
+              <div class="lp-journey-node">📚</div>
+              <span class="lp-journey-step-label">School<br />(1–8)</span>
+            </div>
+            <div class="lp-journey-step">
+              <div class="lp-journey-node">📝</div>
+              <span class="lp-journey-step-label">High School<br />(9–10)</span>
+            </div>
+            <div class="lp-journey-step">
+              <div class="lp-journey-node">🔬</div>
+              <span class="lp-journey-step-label">Intermediate<br />(11–12)</span>
+            </div>
+            <div class="lp-journey-step">
+              <div class="lp-journey-node">🎯</div>
+              <span class="lp-journey-step-label">Entrance<br />Exams</span>
+            </div>
+            <div class="lp-journey-step">
+              <div class="lp-journey-node">🎓</div>
+              <span class="lp-journey-step-label">Degree /<br />B.Tech</span>
+            </div>
+            <div class="lp-journey-step">
+              <div class="lp-journey-node">🏛️</div>
+              <span class="lp-journey-step-label">Competitive<br />Exams</span>
+            </div>
+            <div class="lp-journey-step">
+              <div class="lp-journey-node">💻</div>
+              <span class="lp-journey-step-label">Career<br />Skills</span>
+            </div>
+            <div class="lp-journey-step active">
+              <div class="lp-journey-node">🤝</div>
+              <span class="lp-journey-step-label">Interview<br />Prep</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── HOW IT WORKS ── -->
+      <section class="lp-section lp-how" id="lp-how">
+        <div class="lp-container">
+          <div class="lp-text-center lp-reveal">
+            <div class="lp-section-tag">⚡ How it works</div>
+            <h2 class="lp-section-title">Up and running<br /><span class="lp-gradient-text">in minutes</span></h2>
+            <p class="lp-section-desc">No setup, no friction. Just open, pick your stage, and start learning
+              immediately.</p>
+          </div>
+          <div class="lp-how-grid">
+            <div class="lp-how-step lp-reveal lp-reveal-delay-1">
+              <div class="lp-how-number">1</div>
+              <h3 class="lp-how-title">Create your free account</h3>
+              <p class="lp-how-desc">Sign up in seconds. No credit card required, no complicated setup — just your email
+                and you're in.</p>
+            </div>
+            <div class="lp-how-step lp-reveal lp-reveal-delay-2">
+              <div class="lp-how-number">2</div>
+              <h3 class="lp-how-title">Pick your stage and subjects</h3>
+              <p class="lp-how-desc">Tell us where you are in your academic journey. We'll surface the right quizzes for
+                your level instantly.</p>
+            </div>
+            <div class="lp-how-step lp-reveal lp-reveal-delay-3">
+              <div class="lp-how-number">3</div>
+              <h3 class="lp-how-title">Learn, compete &amp; grow</h3>
+              <p class="lp-how-desc">Take timed quizzes, climb leaderboards, earn badges, and watch your analytics
+                improve week over week.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TESTIMONIALS ── -->
+      <section class="lp-section lp-testimonials">
+        <div class="lp-container">
+          <div class="lp-text-center lp-reveal">
+            <div class="lp-section-tag">💬 Student love</div>
+            <h2 class="lp-section-title">What students<br /><span class="lp-gradient-text">are saying</span></h2>
+          </div>
+          <div class="lp-testimonials-grid">
+            <div class="lp-testimonial-card lp-reveal lp-reveal-delay-1">
+              <div class="lp-testimonial-stars">
+                <span class="lp-star">★</span><span class="lp-star">★</span><span class="lp-star">★</span><span
+                  class="lp-star">★</span><span class="lp-star">★</span>
+              </div>
+              <p class="lp-testimonial-text">"QuizVerse completely changed how I prepare for exams. The adaptive quizzes
+                feel like they actually know my weak spots. My scores jumped 20% in a month!"</p>
+              <div class="lp-testimonial-author">
+                <div class="lp-testimonial-avatar">A</div>
+                <div>
+                  <div class="lp-testimonial-name">Arjun Mehta</div>
+                  <div class="lp-testimonial-role">JEE Aspirant, Class 12</div>
+                </div>
+              </div>
+            </div>
+            <div class="lp-testimonial-card lp-reveal lp-reveal-delay-2">
+              <div class="lp-testimonial-stars">
+                <span class="lp-star">★</span><span class="lp-star">★</span><span class="lp-star">★</span><span
+                  class="lp-star">★</span><span class="lp-star">★</span>
+              </div>
+              <p class="lp-testimonial-text">"I love competing on the leaderboards with friends. It keeps me accountable
+                and makes studying feel like a game. Best study tool I've used."</p>
+              <div class="lp-testimonial-author">
+                <div class="lp-testimonial-avatar" style="background: linear-gradient(135deg,#10B981,#06B6D4)">P</div>
+                <div>
+                  <div class="lp-testimonial-name">Priya Sharma</div>
+                  <div class="lp-testimonial-role">B.Tech 2nd Year, BITS</div>
+                </div>
+              </div>
+            </div>
+            <div class="lp-testimonial-card lp-reveal lp-reveal-delay-3">
+              <div class="lp-testimonial-stars">
+                <span class="lp-star">★</span><span class="lp-star">★</span><span class="lp-star">★</span><span
+                  class="lp-star">★</span><span class="lp-star">★</span>
+              </div>
+              <p class="lp-testimonial-text">"The server-timed quizzes are a game changer for serious prep. No
+                shortcuts. Just honest practice. It really mirrors actual exam conditions."</p>
+              <div class="lp-testimonial-author">
+                <div class="lp-testimonial-avatar" style="background: linear-gradient(135deg,#F59E0B,#EF4444)">R</div>
+                <div>
+                  <div class="lp-testimonial-name">Rohan Patel</div>
+                  <div class="lp-testimonial-role">UPSC Aspirant</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CTA ── -->
+      <section class="lp-cta">
+        <div class="lp-container">
+          <div class="lp-cta-card lp-reveal">
+            <h2 class="lp-cta-title">Ready to start your journey?</h2>
+            <p class="lp-cta-desc">Join thousands of students already mastering their exams on QuizVerse. Free forever
+              to start.</p>
+            <div class="lp-cta-actions">
+              <button class="lp-btn-hero-primary" id="cta-register-btn">
+                Get started — it's free
+                <span class="lp-btn-arrow">→</span>
+              </button>
+              <button class="lp-btn-hero-secondary" id="cta-login-btn">
+                Sign in
+              </button>
+            </div>
+            <p class="lp-cta-note">No credit card required · Free forever · Takes 30 seconds</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FOOTER ── -->
+      <footer class="lp-footer">
+        <div class="lp-footer-inner">
+          <div class="lp-footer-brand">
+            <div class="landing-nav-brand-icon" style="width:26px;height:26px;font-size:12px;">⚡</div>
+            <span class="lp-footer-brand-name">QuizVerse</span>
+          </div>
+          <span class="lp-footer-copy">© 2025 QuizVerse. Built for students everywhere.</span>
+          <div class="lp-footer-links">
+            <a href="#" class="lp-footer-link">Privacy</a>
+            <a href="#" class="lp-footer-link">Terms</a>
+            <a href="#" class="lp-footer-link">Contact</a>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- AUTH VIEW -->
+    <div id="view-auth" class="view hidden">
+      <div class="auth-split-container">
+        
+        <!-- Left Side: Professional Promo & Insights -->
+        <div class="auth-promo-side">
+          <div class="auth-promo-content">
+            <div class="promo-brand">
+              <span class="promo-logo-icon">⚡</span>
+              <span class="promo-logo-text">QuizVerse</span>
+            </div>
+            <h2 class="promo-heading">Elevate Your Learning Journey</h2>
+            <p class="promo-subheading">Unlock adaptive quizzes, analyze your strengths, and study alongside thousands of students worldwide.</p>
+            
+            <div class="promo-features">
+              <div class="promo-feature">
+                <div class="pf-icon">🎯</div>
+                <div class="pf-text">
+                  <h4>Adaptive Question Banks</h4>
+                  <p>Quizzes adjust to your school, college, or competitive exam preparation level.</p>
+                </div>
+              </div>
+              <div class="promo-feature">
+                <div class="pf-icon">📈</div>
+                <div class="pf-text">
+                  <h4>Real-Time Insights</h4>
+                  <p>Track your subject progress, score metrics, and build consistent daily streaks.</p>
+                </div>
+              </div>
+              <div class="promo-feature">
+                <div class="pf-icon">🤖</div>
+                <div class="pf-text">
+                  <h4>AI Study Buddy</h4>
+                  <p>Get instant hints, detailed explanations, and direct academic assistance.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Forms (Login / Signup) -->
+        <div class="auth-form-side">
+          <div class="auth-form-card">
+            
+            <!-- Mobile Brand Header (Visible only on mobile) -->
+            <div class="mobile-auth-brand">
+              <span class="brand-icon">⚡</span>
+              <span class="brand-name">QuizVerse</span>
+            </div>
+
+            <div class="auth-welcome">
+              <h3 id="auth-welcome-title">Let's start learning!</h3>
+              <p id="auth-welcome-subtitle">Sign in or create an account to begin your academic adventure.</p>
+            </div>
+
+            <div class="auth-tabs">
+              <button class="auth-tab active" id="tab-login" data-tab="login">Sign In</button>
+              <button class="auth-tab" id="tab-register" data-tab="register">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active" autocomplete="on">
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="input-pw-wrap">
+                  <input type="password" id="login-password" placeholder="Your password" required autocomplete="current-password" />
+                  <button type="button" class="pw-toggle" data-target="login-password">👁</button>
+                </div>
+              </div>
+              
+              <!-- Remember Me & Forgot Password Row -->
+              <div class="auth-form-meta">
+                <label class="remember-me-label">
+                  <input type="checkbox" id="login-remember" />
+                  <span>Remember me</span>
+                </label>
+                <a href="#" class="forgot-password-link" id="forgot-password">Forgot?</a>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="login-submit">
+                <span class="btn-text">Sign In</span>
+                <span class="btn-loader hidden">⟳</span>
+              </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form hidden" autocomplete="on">
+              <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" placeholder="Your full name" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="reg-email">Email Address</label>
+                <input type="email" id="reg-email" placeholder="you@example.com" required autocomplete="email" />
+              </div>
+              <div class="form-group">
+                <label for="reg-password">Password</label>
+                <div class="input-pw-wrap">
+                  <input type="password" id="reg-password" placeholder="Min. 6 characters" required autocomplete="new-password" />
+                  <button type="button" class="pw-toggle" data-target="reg-password">👁</button>
+                </div>
+                <div class="pw-strength" id="pw-strength"></div>
+              </div>
+              
+              <div class="auth-form-meta">
+                <label class="remember-me-label">
+                  <input type="checkbox" id="register-terms" required />
+                  <span>I agree to the Terms and Policies</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="register-submit">
+                <span class="btn-text">Create Account</span>
+                <span class="btn-loader hidden">⟳</span>
+              </button>
+            </form>
+
+            <!-- Social Login Divider & Buttons -->
+            <div class="social-login-section">
+              <div class="social-divider">
+                <span>or continue with</span>
+              </div>
+              <div class="social-buttons">
+                <button type="button" class="social-btn google-btn" id="social-google">
+                  <img src="https://lh3.googleusercontent.com/COxitPI412s3sHsGoUXSuqEZ39ypNsWZFXZkvgJ739KcXehRclLDcZgZ-tTCD8Du9F8" alt="Google Logo" class="social-logo-img" />
+                  <span>Google</span>
+                </button>
+                <button type="button" class="social-btn github-btn" id="social-github">
+                  <svg class="social-logo-svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                  </svg>
+                  <span>GitHub</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ONBOARDING VIEW -->
+    <div id="view-onboarding" class="view hidden">
+      <div class="onboarding-page">
+        <div class="onboarding-header">
+          <div class="ob-brand"><span>⚡</span> QuizVerse</div>
+          <h1>Let's personalize your experience</h1>
+          <p>Tell us about yourself so we can recommend the right quizzes for you.</p>
+        </div>
+        <div class="onboarding-steps">
+          <div class="step-indicator">
+            <div class="step-dot active" data-step="1">1</div>
+            <div class="step-line"></div>
+            <div class="step-dot" data-step="2">2</div>
+            <div class="step-line"></div>
+            <div class="step-dot" data-step="3">3</div>
+            <div class="step-line"></div>
+            <div class="step-dot" data-step="4">4</div>
+          </div>
+
+          <!-- Step 1: Life Stage -->
+          <div class="ob-step active" id="ob-step-1">
+            <h2>Where are you in your journey?</h2>
+            <div class="stage-grid" id="stage-grid"></div>
+          </div>
+
+          <!-- Step 2: Board & Grade -->
+          <div class="ob-step hidden" id="ob-step-2">
+            <h2>Which board and class?</h2>
+            <div class="ob-selects">
+              <div class="form-group">
+                <label>Board / Curriculum</label>
+                <select id="ob-board" class="styled-select">
+                  <option value="">Select Board</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Grade / Class</label>
+                <select id="ob-grade" class="styled-select">
+                  <option value="">Select Grade</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Stream -->
+          <div class="ob-step hidden" id="ob-step-3">
+            <h2>Which stream are you in?</h2>
+            <div class="stream-grid" id="stream-grid"></div>
+          </div>
+
+          <!-- Step 4: Subjects -->
+          <div class="ob-step hidden" id="ob-step-4">
+            <h2>Select your subjects</h2>
+            <p class="ob-hint">Choose the subjects you want to study. You can change this later.</p>
+            <div class="subject-grid" id="ob-subject-grid"></div>
+          </div>
+        </div>
+
+        <div class="ob-actions">
+          <button class="btn btn-ghost" id="ob-back" style="display:none">← Back</button>
+          <button class="btn btn-primary" id="ob-next">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="view-dashboard" class="view hidden">
+      <div class="dashboard-page">
+        <div class="dashboard-header">
+          <div class="dash-greeting">
+            <h1 id="dash-greeting-text">Welcome back! 👋</h1>
+            <p id="dash-stage-text">Loading your profile...</p>
+          </div>
+          <div class="dash-streak">
+            <div class="streak-icon">🔥</div>
+            <div class="streak-info">
+              <span class="streak-num" id="streak-num">0</span>
+              <span class="streak-label">Day Streak</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📝</div>
+            <div class="stat-info">
+              <div class="stat-val" id="stat-total">0</div>
+              <div class="stat-name">Quizzes Taken</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-info">
+              <div class="stat-val" id="stat-avg">0%</div>
+              <div class="stat-name">Avg. Score</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🏅</div>
+            <div class="stat-info">
+              <div class="stat-val" id="stat-best">0%</div>
+              <div class="stat-name">Best Score</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <div class="stat-val" id="stat-passed">0</div>
+              <div class="stat-name">Passed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Journey timeline -->
+        <div class="dash-section journey-section full-width">
+          <div class="section-head">
+            <h2>Your Academic Journey</h2>
+          </div>
+          <div class="journey-timeline-container">
+            <div class="journey-timeline" id="journey-timeline">
+              <div class="journey-step" data-stage-id="1">
+                <div class="journey-badge">📚</div>
+                <span class="journey-label">School</span>
+              </div>
+              <div class="journey-line"></div>
+              <div class="journey-step" data-stage-id="2">
+                <div class="journey-badge">📝</div>
+                <span class="journey-label">High School</span>
+              </div>
+              <div class="journey-line"></div>
+              <div class="journey-step" data-stage-id="3">
+                <div class="journey-badge">🔬</div>
+                <span class="journey-label">Intermediate</span>
+              </div>
+              <div class="journey-line"></div>
+              <div class="journey-step" data-stage-id="4">
+                <div class="journey-badge">🎯</div>
+                <span class="journey-label">Entrance</span>
+              </div>
+              <div class="journey-line"></div>
+              <div class="journey-step" data-stage-id="5">
+                <div class="journey-badge">🎓</div>
+                <span class="journey-label">Degree</span>
+              </div>
+              <div class="journey-line"></div>
+              <div class="journey-step" data-stage-id="6">
+                <div class="journey-badge">🏛️</div>
+                <span class="journey-label">Competitive</span>
+              </div>
+              <div class="journey-line"></div>
+              <div class="journey-step" data-stage-id="7">
+                <div class="journey-badge">💻</div>
+                <span class="journey-label">Career Skills</span>
+              </div>
+              <div class="journey-line"></div>
+              <div class="journey-step" data-stage-id="8">
+                <div class="journey-badge">🤝</div>
+                <span class="journey-label">Interview Prep</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- LEFT: Recommended Quizzes -->
+          <div class="dash-section">
+            <div class="section-head">
+              <h2>Recommended Quizzes</h2>
+              <a href="#" class="see-all" data-view="quiz-browser">View Library →</a>
+            </div>
+            <div class="quiz-cards-grid" id="recommended-quizzes">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Subject Progress -->
+            <div class="dash-section" style="margin-top: var(--space-md);">
+              <div class="section-head">
+                <h2>Subject Progress</h2>
+              </div>
+              <div class="subject-progress-grid" id="subject-progress">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Activity + Achievements Panel -->
+          <div class="dash-right-panel">
+            <!-- Recent Activity -->
+            <div class="dash-panel-card">
+              <div class="section-head">
+                <h2>Recent Activity</h2>
+              </div>
+              <div class="activity-list" id="recent-activity">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Achievements Preview -->
+            <div class="dash-panel-card">
+              <div class="section-head">
+                <h2>Achievements</h2>
+                <a href="#" class="see-all" id="see-all-achievements">See All →</a>
+              </div>
+              <div class="achievements-preview-grid" id="dashboard-achievements">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ BROWSER VIEW -->
+    <div id="view-quiz-browser" class="view hidden">
+      <div class="quiz-browser-page">
+        <div class="browser-header">
+          <h1>📚 Quiz Library</h1>
+          <p>Explore quizzes across all subjects, stages, and difficulty levels</p>
+        </div>
+        <div class="browser-filters">
+          <input type="text" id="filter-search" placeholder="🔍 Search quizzes by name or subject..."
+            class="filter-input" />
+          <select id="filter-stage" class="filter-select">
+            <option value="">All Stages</option>
+          </select>
+          <select id="filter-subject" class="filter-select">
+            <option value="">All Subjects</option>
+          </select>
+          <select id="filter-difficulty" class="filter-select">
+            <option value="">All Levels</option>
+            <option value="easy">🟢 Easy</option>
+            <option value="medium">🟡 Medium</option>
+            <option value="hard">🔴 Hard</option>
+            <option value="mixed">🔵 Mixed</option>
+          </select>
+        </div>
+        <div class="quiz-cards-grid" id="quiz-browser-grid"></div>
+        <div class="pagination" id="quiz-pagination"></div>
+      </div>
+    </div>
+
+    <!-- QUIZ ENGINE VIEW -->
+    <div id="view-quiz" class="view hidden">
+      <div class="quiz-page" id="quiz-container">
+        <div class="quiz-topbar">
+          <div class="quiz-info-left">
+            <div class="quiz-title-bar" id="quiz-title-bar">Loading...</div>
+            <div class="quiz-progress-text" id="quiz-progress-text">Question 1 of 10</div>
+          </div>
+          <div class="quiz-timer-wrap">
+            <div class="quiz-timer" id="quiz-timer">
+              <span class="timer-icon">⏱</span>
+              <span id="timer-display">00:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <div class="quiz-body">
+          <div class="question-panel glass-card" id="question-panel">
+            <!-- Populated by JS -->
+          </div>
+          <div class="quiz-sidebar">
+            <div class="question-nav" id="question-nav">
+              <!-- Question number grid -->
+            </div>
+            <button class="btn btn-danger btn-full" id="submit-quiz-btn">Submit Quiz</button>
+          </div>
+        </div>
+      </div>
+      <!-- Submit Confirm Modal -->
+      <div class="modal-overlay hidden" id="submit-modal">
+        <div class="modal-card glass-card">
+          <h3>Submit Quiz?</h3>
+          <div class="modal-stats">
+            <div class="modal-stat"><span id="modal-answered">0</span><small>Answered</small></div>
+            <div class="modal-stat"><span id="modal-skipped">0</span><small>Skipped</small></div>
+          </div>
+          <p>Are you sure you want to submit? You cannot change answers after submission.</p>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="modal-cancel">Continue Quiz</button>
+            <button class="btn btn-primary" id="modal-confirm">Submit Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS VIEW -->
+    <div id="view-results" class="view hidden">
+      <div class="results-page">
+        <div id="confetti-container"></div>
+        <div class="results-header">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="50" />
+              <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314"
+                stroke-dashoffset="314" />
+            </svg>
+            <div class="score-ring-text">
+              <span class="score-pct" id="result-pct">0%</span>
+              <span class="score-label">Score</span>
+            </div>
+          </div>
+          <div class="results-meta">
+            <h1 id="results-quiz-title">Quiz Results</h1>
+            <div class="result-badge" id="result-badge">Loading...</div>
+            <div class="result-stats-row">
+              <div class="rs-item">
+                <span class="rs-val green" id="rs-correct">0</span>
+                <span class="rs-name">Correct</span>
+              </div>
+              <div class="rs-item">
+                <span class="rs-val red" id="rs-wrong">0</span>
+                <span class="rs-name">Wrong</span>
+              </div>
+              <div class="rs-item">
+                <span class="rs-val gray" id="rs-skipped">0</span>
+                <span class="rs-name">Skipped</span>
+              </div>
+              <div class="rs-item">
+                <span class="rs-val purple" id="rs-score">0/0</span>
+                <span class="rs-name">Marks</span>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="res-leaderboard-btn">🏆 Leaderboard</button>
+              <button class="btn btn-ghost" id="res-retake-btn">🔄 Retake</button>
+              <button class="btn btn-ghost" id="res-dashboard-btn">📊 Dashboard</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- New Achievement Popup -->
+        <div id="achievement-popup" class="achievement-popup hidden">
+          <h3>🏆 Achievement Unlocked!</h3>
+          <div id="achievement-list"></div>
+        </div>
+
+        <div class="results-review">
+          <h2>Question Review</h2>
+          <div id="results-review-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD VIEW -->
+    <div id="view-leaderboard" class="view hidden">
+      <div class="leaderboard-page">
+        <div class="lb-header">
+          <h1>🏆 Leaderboard</h1>
+          <p>Top performers across all quizzes</p>
+        </div>
+        <div class="lb-select-wrap">
+          <select id="lb-quiz-select" class="filter-select">
+            <option value="">Select a Quiz...</option>
+          </select>
+        </div>
+        <div id="lb-content">
+          <div class="lb-placeholder">Select a quiz to view its leaderboard</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE VIEW -->
+    <div id="view-profile" class="view hidden">
+      <div class="profile-page">
+        <!-- Top Profile Banner & Stats Card -->
+        <div class="profile-header-card glass-card">
+          <div class="profile-hero-section">
+            <div class="profile-avatar" id="profile-avatar-display">?</div>
+            <div class="profile-identity">
+              <h1 id="profile-name-display">Loading...</h1>
+              <p id="profile-email-display">...</p>
+              <div class="profile-badges">
+                <span class="badge-tag" id="profile-stage-badge">—</span>
+                <span class="badge-tag" id="profile-streak-badge">🔥 0 days</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Integrated Learning Stats -->
+          <div class="profile-stats-summary">
+            <div class="profile-stat-item">
+              <span class="p-stat-val" id="profile-stat-total">0</span>
+              <span class="p-stat-lbl">Quizzes Taken</span>
+            </div>
+            <div class="profile-stat-item">
+              <span class="p-stat-val" id="profile-stat-avg">0%</span>
+              <span class="p-stat-lbl">Avg. Score</span>
+            </div>
+            <div class="profile-stat-item">
+              <span class="p-stat-val" id="profile-stat-best">0%</span>
+              <span class="p-stat-lbl">Best Score</span>
+            </div>
+            <div class="profile-stat-item">
+              <span class="p-stat-val" id="profile-stat-passed">0</span>
+              <span class="p-stat-lbl">Quizzes Passed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="profile-tabs-nav">
+          <button class="profile-tab-btn active" data-tab="settings">👤 Profile Settings</button>
+          <button class="profile-tab-btn" data-tab="achievements">🏆 My Achievements</button>
+          <button class="profile-tab-btn" data-tab="history">📜 Quiz History</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="profile-tabs-content">
+          <!-- Tab 1: Profile Settings -->
+          <div class="profile-tab-pane active" id="profile-pane-settings">
+            <div class="profile-section-card glass-card">
+              <div class="section-title-wrap">
+                <h2>Account Settings</h2>
+                <p>Manage your personal details, academic level, and preferences.</p>
+              </div>
+              <form id="profile-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="pf-name">Full Name</label>
+                    <input type="text" id="pf-name" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="pf-stage">Academic Stage</label>
+                    <select id="pf-stage" class="styled-select"></select>
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="pf-board">Board / Council</label>
+                    <select id="pf-board" class="styled-select"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="pf-grade">Grade / Year</label>
+                    <select id="pf-grade" class="styled-select"></select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="pf-bio">Short Biography</label>
+                  <textarea id="pf-bio" rows="3" placeholder="Tell the community about yourself..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-save-profile">
+                  <span class="btn-text">Save Changes</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Tab 2: Achievements -->
+          <div class="profile-tab-pane" id="profile-pane-achievements">
+            <div class="profile-section-card glass-card">
+              <div class="section-title-wrap">
+                <h2>Earned Badges & Milestones</h2>
+                <p>Track your academic achievements and daily study milestones.</p>
+              </div>
+              <div id="achievements-grid" class="achievements-grid">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: History -->
+          <div class="profile-tab-pane" id="profile-pane-history">
+            <div class="profile-section-card glass-card">
+              <div class="section-title-wrap">
+                <h2>Learning Logs</h2>
+                <p>Review details and explanations for all quizzes you have attempted.</p>
+              </div>
+              <div id="history-list" class="history-list">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div id="view-admin" class="view hidden">
+      <div class="admin-layout">
+        <aside class="admin-sidebar">
+          <div class="admin-brand">
+            <span>⚡</span> Admin Panel
+          </div>
+          <nav class="admin-nav">
+            <a href="#" class="admin-nav-link active" data-admin-view="analytics" id="anav-analytics">
+              📊 Analytics
+            </a>
+            <a href="#" class="admin-nav-link" data-admin-view="questions" id="anav-questions">
+              ❓ Questions
+            </a>
+            <a href="#" class="admin-nav-link" data-admin-view="quizzes" id="anav-quizzes">
+              📝 Quizzes
+            </a>
+            <a href="#" class="admin-nav-link" data-admin-view="users" id="anav-users">
+              👥 Users
+            </a>
+          </nav>
+          <button class="btn btn-ghost btn-sm" id="admin-logout" style="margin:1rem">← Exit Admin</button>
+        </aside>
+        <div class="admin-content">
+
+          <!-- Analytics Panel -->
+          <div class="admin-panel active" id="apanel-analytics">
+            <h1 class="admin-title">Analytics Overview</h1>
+            <div class="admin-stats-grid" id="admin-stats-grid"></div>
+            <div class="admin-charts-grid">
+              <div class="admin-chart-card glass-card">
+                <h3>Top Quizzes by Attempts</h3>
+                <div id="top-quizzes-chart"></div>
+              </div>
+              <div class="admin-chart-card glass-card">
+                <h3>Subject Distribution</h3>
+                <div id="subject-dist-chart"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Questions Panel -->
+          <div class="admin-panel hidden" id="apanel-questions">
+            <div class="admin-panel-header">
+              <h1 class="admin-title">Questions</h1>
+              <div class="admin-panel-actions">
+                <button class="btn btn-primary btn-sm" id="add-question-btn">+ Add Question</button>
+                <button class="btn btn-ghost btn-sm" id="bulk-upload-btn">⬆ Bulk CSV</button>
+              </div>
+            </div>
+            <div class="admin-filters">
+              <input type="text" id="q-search" placeholder="Search questions..." class="filter-input" />
+              <select id="q-subject-filter" class="filter-select">
+                <option value="">All Subjects</option>
+              </select>
+              <select id="q-difficulty-filter" class="filter-select">
+                <option value="">All Difficulties</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table" id="questions-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Question</th>
+                    <th>Subject</th>
+                    <th>Type</th>
+                    <th>Difficulty</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="questions-tbody"></tbody>
+              </table>
+            </div>
+            <div class="pagination" id="q-pagination"></div>
+          </div>
+
+          <!-- Quizzes Panel -->
+          <div class="admin-panel hidden" id="apanel-quizzes">
+            <div class="admin-panel-header">
+              <h1 class="admin-title">Quizzes</h1>
+              <button class="btn btn-primary btn-sm" id="add-quiz-btn">+ Create Quiz</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table" id="quizzes-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Subject</th>
+                    <th>Questions</th>
+                    <th>Attempts</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="quizzes-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Users Panel -->
+          <div class="admin-panel hidden" id="apanel-users">
+            <div class="admin-panel-header">
+              <h1 class="admin-title">Users</h1>
+              <input type="text" id="user-search" placeholder="Search users..." class="filter-input"
+                style="width:300px" />
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Stage</th>
+                    <th>Quizzes</th>
+                    <th>Streak</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody"></tbody>
+              </table>
+            </div>
+            <div class="pagination" id="users-pagination"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODALS -->
+
+  <!-- Question Form Modal -->
+  <div class="modal-overlay hidden" id="question-modal">
+    <div class="modal-card glass-card modal-lg">
+      <div class="modal-header">
+        <h3 id="question-modal-title">Add Question</h3>
+        <button class="modal-close" id="close-question-modal">✕</button>
+      </div>
+      <form id="question-form" class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Subject *</label>
+            <select id="qf-subject" class="styled-select" required></select>
+          </div>
+          <div class="form-group">
+            <label>Topic *</label>
+            <select id="qf-topic" class="styled-select" required></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Question Text *</label>
+          <textarea id="qf-text" rows="3" required placeholder="Enter the question..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type</label>
+            <select id="qf-type" class="styled-select">
+              <option value="mcq">MCQ</option>
+              <option value="true_false">True / False</option>
+              <option value="fill_blank">Fill in Blank</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Difficulty</label>
+            <select id="qf-difficulty" class="styled-select">
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+        <div id="options-section">
+          <label>Options <small>(mark the correct one)</small></label>
+          <div id="options-list"></div>
+          <button type="button" class="btn btn-ghost btn-sm" id="add-option-btn">+ Add Option</button>
+        </div>
+        <div class="form-group">
+          <label>Explanation</label>
+          <textarea id="qf-explanation" rows="2" placeholder="Explain the correct answer..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-question-form">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quiz Form Modal -->
+  <div class="modal-overlay hidden" id="quiz-modal">
+    <div class="modal-card glass-card modal-lg">
+      <div class="modal-header">
+        <h3 id="quiz-modal-title">Create Quiz</h3>
+        <button class="modal-close" id="close-quiz-modal">✕</button>
+      </div>
+      <form id="quiz-form" class="admin-form">
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="qzf-title" required placeholder="Quiz title..." />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="qzf-description" rows="2" placeholder="Brief description..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="qzf-subject" class="styled-select">
+              <option value="">None</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Life Stage</label>
+            <select id="qzf-stage" class="styled-select">
+              <option value="">None</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Duration (seconds)</label>
+            <input type="number" id="qzf-duration" value="1800" min="60" required />
+          </div>
+          <div class="form-group">
+            <label>Total Marks</label>
+            <input type="number" id="qzf-marks" value="100" min="1" required />
+          </div>
+          <div class="form-group">
+            <label>Pass % </label>
+            <input type="number" id="qzf-pass" value="40" min="1" max="100" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Difficulty</label>
+            <select id="qzf-difficulty" class="styled-select">
+              <option value="mixed">Mixed</option>
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Max Attempts</label>
+            <input type="number" id="qzf-attempts" value="3" min="1" />
+          </div>
+          <div class="form-group check-group">
+            <label><input type="checkbox" id="qzf-negative" /> Negative Marking</label>
+            <input type="number" id="qzf-neg-val" value="0.25" step="0.25" placeholder="Marks per wrong"
+              style="display:none" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Add Questions by ID <small>(comma-separated)</small></label>
+          <input type="text" id="qzf-questions" placeholder="e.g. 1,2,3,4,5" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-quiz-form">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Quiz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bulk Upload Modal -->
+  <div class="modal-overlay hidden" id="bulk-modal">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3>Bulk Upload Questions (CSV)</h3>
+        <button class="modal-close" id="close-bulk-modal">✕</button>
+      </div>
+      <div class="bulk-upload-content">
+        <div class="csv-format glass-card">
+          <strong>CSV Format:</strong>
+          <code>subject_id, topic_id, question_text, question_type, difficulty, explanation, option1, option2, option3, option4, correct_option</code>
+          <small>correct_option = 1 for option1, 2 for option2, etc.</small>
+        </div>
+        <div class="drop-zone" id="drop-zone">
+          <div class="dz-icon">📁</div>
+          <p>Drag & drop CSV here or <label for="csv-file-input" class="dz-link">browse</label></p>
+          <input type="file" id="csv-file-input" accept=".csv" style="display:none" />
+          <div id="dz-filename" class="dz-filename"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="cancel-bulk">Cancel</button>
+          <button class="btn btn-primary" id="upload-csv-btn">Upload</button>
+        </div>
+        <div id="bulk-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Dropdown -->
+  <div class="notif-dropdown hidden" id="notif-dropdown">
+    <div class="notif-header">
+      <strong>Notifications</strong>
+      <button class="btn btn-ghost btn-xs" id="mark-all-read">Mark all read</button>
+    </div>
+    <div id="notif-list" class="notif-list"></div>
+  </div>
+
+  <!-- AI Doubt-Solver Widget -->
+  <div id="ai-chat-widget" class="chat-widget hidden">
+    <div class="chat-header">
+      <div class="chat-title">
+        <div class="chat-title-icon">🤖</div>
+        <div>
+          <div>AI Study Buddy</div>
+          <div style="font-size: 10px; opacity: 0.8; font-weight: 500;">Always ready to help</div>
+        </div>
+        <div class="chat-status-dot"></div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="chat-minimize-btn" class="chat-minimize-btn" title="Minimize">—</button>
+        <button id="chat-close-btn" class="chat-close-btn" title="Close">✕</button>
+      </div>
+    </div>
+    <div id="chat-body">
+      <div id="chat-messages" class="chat-messages">
+        <div class="chat-msg ai">
+          <div class="chat-avatar">🤖</div>
+          <div class="chat-bubble">
+            <span class="chat-msg-text">Hi! I'm your AI Study Buddy 👋 Ask me for hints, explanations, or help with any concept!</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Ask for a hint or explanation...">
+        <button id="chat-send-btn" class="chat-send-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <button id="chat-toggle-btn" class="chat-toggle-btn">
+    <span class="chat-icon">💬</span> Ask AI
+  </button>
+
+  <!-- JS -->
+  <script src="js/api.js?v=2"></script>
+  <script src="js/leaderboard.js?v=2"></script>
+  <script src="js/onboarding.js?v=2"></script>
+  <script src="js/chat.js?v=2"></script>
+  <script src="js/auth.js?v=2"></script>
+  <script src="js/dashboard.js?v=2"></script>
+  <script src="js/quiz.js?v=2"></script>
+  <script src="js/results.js?v=2"></script>
+  <script src="js/profile.js?v=2"></script>
+  <script src="js/admin/admin-analytics.js?v=2"></script>
+  <script src="js/admin/admin-questions.js?v=2"></script>
+  <script src="js/admin/admin-quizzes.js?v=2"></script>
+  <script src="js/admin/admin-app.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+
+</html>

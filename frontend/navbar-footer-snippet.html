@@ -1,0 +1,58 @@
+<!-- ============================================
+     PASTE THIS NAVBAR at the top of <body> on EVERY page
+     (Dashboard, Quizzes, Leaderboard, Profile, Quiz page)
+     ============================================ -->
+<nav class="navbar">
+  <div class="logo">⚡ QuizVerse</div>
+
+  <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+
+  <div class="nav-links">
+    <a href="#dashboard" class="active">Dashboard</a>
+    <a href="#quizzes">Quizzes</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#profile">Profile</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</nav>
+
+<!-- ============================================
+     WRAP ALL YOUR PAGE CONTENT inside this div
+     <div class="page-wrapper"> ... your content ... </div>
+     ============================================ -->
+
+
+<!-- ============================================
+     PASTE THIS FOOTER before closing </body> on EVERY page
+     ============================================ -->
+<footer class="site-footer">
+  <div class="footer-content">
+    <div>
+      <h3>⚡ QuizVerse</h3>
+      <p>Master every exam at every stage — from Class 1 to Career Prep. Adaptive quizzes, real-time leaderboards, and progress tracking built for Indian students.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1rem;">Quick Links</h3>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#quizzes">Quizzes</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#profile">Profile</a>
+    </div>
+    <div>
+      <h3 style="font-size:1rem;">Stages</h3>
+      <a href="#">School (1-8)</a>
+      <a href="#">High School (9-10)</a>
+      <a href="#">Intermediate (11-12)</a>
+      <a href="#">Degree / B.Tech</a>
+    </div>
+    <div>
+      <h3 style="font-size:1rem;">Support</h3>
+      <a href="#">Report a Problem</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 QuizVerse. Built for learners, secured for fairness.
+  </div>
+</footer>

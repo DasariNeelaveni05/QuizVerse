@@ -1,0 +1,341 @@
+/* ─────────────────────────────────────────────────────
+   QuizVerse — Administrator Dashboard Styles
+   ───────────────────────────────────────────────────── */
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg) 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.admin-brand {
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  color: var(--text-primary);
+  padding: 0 var(--space-lg) var(--space-lg);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-lg);
+}
+
+.admin-brand span {
+  color: var(--warning);
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: 0 var(--space-sm);
+  flex: 1;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.admin-nav-link:hover {
+  background: rgba(255,255,255,0.03);
+  color: var(--text-primary);
+}
+
+.admin-nav-link.active {
+  background: rgba(79, 70, 229, 0.15);
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+/* Content Area */
+.admin-content {
+  padding: var(--space-2xl);
+  overflow-y: auto;
+  background: var(--bg-base);
+}
+
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.admin-panel.hidden {
+  display: none !important;
+}
+
+.admin-title {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+}
+
+/* Stats */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+.admin-stat-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.admin-stat-val {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+}
+
+.admin-stat-name {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Charts Grid */
+.admin-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+}
+
+.admin-chart-card {
+  padding: var(--space-xl);
+  min-height: 300px;
+}
+
+.admin-chart-card h3 {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+}
+
+/* Panel Header */
+.admin-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-panel-actions {
+  display: flex;
+  gap: var(--space-md);
+}
+
+/* Tables */
+.admin-table-wrap {
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th, .admin-table td {
+  padding: 14px 18px;
+  font-size: var(--font-size-sm);
+}
+
+.admin-table th {
+  background: rgba(255,255,255,0.02);
+  font-weight: 700;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-table td {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text-primary);
+}
+
+.admin-table tbody tr:hover td {
+  background: rgba(255,255,255,0.01);
+}
+
+/* Bulk Upload Drag & Drop */
+.bulk-upload-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.csv-format {
+  padding: var(--space-md);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  background: rgba(0,0,0,0.2);
+}
+
+.csv-format code {
+  display: block;
+  font-family: monospace;
+  background: rgba(255,255,255,0.04);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  margin: 6px 0;
+  word-break: break-all;
+  color: var(--text-accent);
+}
+
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  text-align: center;
+  background: rgba(255,255,255,0.02);
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.drop-zone:hover, .drop-zone.drag-over {
+  border-color: var(--primary-light);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.dz-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-sm);
+  color: var(--text-secondary);
+}
+
+.dz-link {
+  color: var(--text-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.dz-filename {
+  margin-top: var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--success-light);
+}
+
+/* Options config inside modal */
+#options-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 var(--space-md);
+}
+
+.option-form-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.option-form-item input[type="text"] {
+  flex: 1;
+}
+
+.option-form-item input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--success);
+  cursor: pointer;
+}
+
+.btn-remove-option {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: var(--space-xs);
+  transition: opacity var(--transition-fast);
+}
+
+.btn-remove-option:hover {
+  opacity: 0.8;
+}
+
+/* Bar Chart simple simulation */
+.bar-chart-sim {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.chart-bar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.chart-bar-label {
+  width: 120px;
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.chart-bar-wrapper {
+  flex: 1;
+  height: 16px;
+  background: rgba(255,255,255,0.05);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.chart-bar-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-sm);
+  transition: width 0.8s ease;
+}
+
+.chart-bar-val {
+  width: 40px;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    height: auto;
+    position: static;
+  }
+  .admin-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .admin-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
